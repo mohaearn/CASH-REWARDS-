@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global rewards configuration controlled by admin, including referral commission percentage and future ad toggles.",
+      "type": "object",
+      "properties": {
+        "referralCommissionPercent": { "type": "integer" },
+        "minWithdrawalPoints": { "type": "integer" },
+        "adsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referralCommissionPercent", "minWithdrawalPoints", "adsEnabled", "updatedAt"]
+    },
+    "SurveyTask": {
+      "title": "SurveyTask",
+      "description": "Paid survey task catalog document managed by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "pointsReward": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "durationMinutes", "pointsReward", "active", "featured", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user wallet, streak, referral code, and stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "memberTier": { "type": "string" },
+        "pointsBalance": { "type": "integer" },
+        "totalEarned": { "type": "integer" },
+        "totalRedeemed": { "type": "integer" },
+        "checkInStreak": { "type": "integer" },
+        "checkedInToday": { "type": "boolean" },
+        "referralCode": { "type": "string" },
+        "referredByCode": { "type": "string" },
+        "referralBonusEarned": { "type": "integer" },
+        "completedSurveyIds": { "type": "array" },
+        "claimedTaskIds": { "type": "array" },
+        "wheelSpinsToday": { "type": "integer" },
+        "blitzBestScore": { "type": "integer" },
+        "luckyWinsCount": { "type": "integer" },
+        "darkThemeEnabled": { "type": "boolean" },
+        "hapticsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "email", "memberTier", "pointsBalance",
+        "totalEarned", "totalRedeemed", "checkInStreak", "checkedInToday",
+        "referralCode", "referralBonusEarned", "completedSurveyIds",
+        "claimedTaskIds", "wheelSpinsToday", "blitzBestScore", "luckyWinsCount",
+        "darkThemeEnabled", "hapticsEnabled", "createdAt", "updatedAt"
+      ]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable points ledger entry under a user's wallet.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "pointsDelta": { "type": "integer" },
+        "txType": { "type": "string", "enum": ["SURVEY", "GAME", "CHECKIN", "TASK", "REFERRAL", "WITHDRAWAL"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subtitle", "pointsDelta", "txType", "createdAt"]
+    },
+    "ReferralRecord": {
+      "title": "ReferralRecord",
+      "description": "Referred friend activity and commission tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "friendName": { "type": "string" },
+        "joinedLabel": { "type": "string" },
+        "friendEarned": { "type": "integer" },
+        "commissionPercent": { "type": "integer" },
+        "commissionEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "friendName", "joinedLabel", "friendEarned", "commissionPercent", "commissionEarned", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "category", "read", "createdAt", "updatedAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "User payout or gift card request (M-PESA Kenya, PayPal, Amazon, Visa) reviewed by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "method": { "type": "string", "enum": ["MPESA_KENYA", "PAYPAL", "AMAZON_GIFT_CARD", "VISA_GIFT_CARD"] },
+        "destination": { "type": "string" },
+        "pointsSpent": { "type": "integer" },
+        "amountLabel": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "voucherOrRefCode": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "userEmail", "method", "destination", "pointsSpent",
+        "amountLabel", "status", "voucherOrRefCode", "adminNote", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global rewards and commission settings"
+    },
+    "/surveys/{surveyId}": {
+      "schema": { "$ref": "#/entities/SurveyTask" },
+      "description": "Paid survey tasks catalog"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and wallet state"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User wallet earnings and withdrawal history"
+    },
+    "/users/{userId}/referrals/{refId}": {
+      "schema": { "$ref": "#/entities/ReferralRecord" },
+      "description": "User referral tracking and commission logs"
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notifications"
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Withdrawal and gift card requests (M-PESA Kenya, PayPal, Amazon, Visa)"
+    }
+  }
+}

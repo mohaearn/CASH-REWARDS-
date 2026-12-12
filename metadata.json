@@ -1,0 +1,6 @@
+{
+  "name": "Cash Rewards",
+  "description": "A mobile-first prototype rewards app featuring demo surveys, mini-games, daily check-ins, a simulated gift card wallet, and referral tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

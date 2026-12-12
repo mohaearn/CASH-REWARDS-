@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Cash Rewards</string>
+    <string name="prototype_badge">PROTOTYPE • DEMO POINTS ONLY</string>
+    <string name="prototype_disclaimer">This is an interactive prototype. Demo points are virtual only and have no real-world monetary value. No real payouts or sensitive personal data are collected.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_surveys">Surveys</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_rewards">Rewards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="demo_points_label">Demo Pts</string>
+    <string name="daily_check_in">Daily Check-In</string>
+    <string name="claim_check_in">Claim Today</string>
+    <string name="checked_in_today">Checked In</string>
+    <string name="daily_tasks_title">Daily Tasks</string>
+    <string name="available_rewards_title">Available Demo Rewards</string>
+    <string name="surveys_title">Demo Surveys</string>
+    <string name="games_title">Arcade Games</string>
+    <string name="rewards_wallet_title">Rewards Wallet</string>
+    <string name="referral_hub_title">Referral Hub</string>
+    <string name="profile_title">Member Profile</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="settings_title">Settings</string>
+    <string name="help_center_title">Help Center</string>
+    <string name="achievements_title">Achievements</string>
+</resources>
